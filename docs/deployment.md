@@ -223,7 +223,7 @@ No DNS changes are needed for deploys; push to `main` and Netlify rebuilds.
   `https://tingtingsoft.vn/guides/ttransport…` counterpart in one hop;
   sitemap-0 serves the new locs; `/` homepage 200.
 
-## 2026-12-06 — Payroll manual rebased to /guides/paysub + Kế toán section (pending deploy)
+## 2026-12-06 — Payroll manual rebased to /guides/paysub + Quản lý & Kế toán guides (deployed ba76a02)
 - `manual-payroll/` Starlight `base` → `/guides/paysub`; content links, `postbuild-links.mjs`
   (BASE + hardcoded `imgRe` — its escaped-slash form needed a separate fix) and every
   `/guides/payroll/...` link in the docs follow. Legacy `index.mdx` (Quản lý trang 1) moved to
@@ -237,7 +237,10 @@ No DNS changes are needed for deploys; push to `main` and Netlify rebuilds.
   (`absolute_redirect off`, same pattern as /ttransport). `index.html` footer link and the
   `Dockerfile` COPY dest follow; `make deploy` now checks `/guides/paysub` (200) and
   `/guides/payroll` (301).
-- Build verified locally: 20 pages, 457 `.html` URLs normalized, 13 screenshot imgs
+- Build verified locally: 21 pages, 501 `.html` URLs normalized, 13 screenshot imgs
   dimensioned; dist has 0 `/guides/payroll` refs; sitemap/canonical emit `/guides/paysub`.
-- Deploy pending: `make deploy` (pushes main, watches docker.yml, restarts ttsoft-web-1),
-  then confirm the two new curl checks.
+- Deployed `ba76a02` via `make deploy` (docker run 47608226401, `ttsoft-web-1` restarted).
+  Live checks: `/guides/paysub`, `/quan-ly`, `/ke-toan`, ke-toan page, screenshot asset and
+  template-workbook download all 200; `/guides/payroll/tao-du-an` and
+  `/guides/payroll/assets/ann_login.png` 301 to their `/guides/paysub…` counterparts in one
+  hop; `/guides/ttransport` still 200 and `/ttransport` still 301.
