@@ -1,9 +1,9 @@
 // Post-build normalization for the Payroll Starlight manual.
 //
 // Starlight with build.format 'file' emits nav links, canonical URLs and
-// sitemap entries with a .html suffix (e.g. /guides/payroll/tao-du-an.html). The
+// sitemap entries with a .html suffix (e.g. /guides/paysub/tao-du-an.html). The
 // nginx try_files contract serves the same paths extensionless
-// (/guides/payroll/tao-du-an -> tao-du-an.html), so rewrite every
+// (/guides/paysub/tao-du-an -> tao-du-an.html), so rewrite every
 // self-referential ".html" URL emitted inside dist/ back to the extensionless
 // form. File names on disk are untouched — nginx still serves the .html files
 // directly.
@@ -12,32 +12,32 @@
 //   href=".../x.html"      — Starlight nav, content links to manual pages
 //   src=".../x.html"       — none expected, rewritten for safety
 //   <loc>.../x.html</loc>  — sitemap.xml entries
-// Only URLs under the /guides/payroll base are rewritten.
+// Only URLs under the /guides/paysub base are rewritten.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = new URL('../dist', import.meta.url).pathname;
-const BASE = '/guides/payroll';
+const BASE = '/guides/paysub';
 
-// /guides/payroll/tao-du-an.html -> /guides/payroll/tao-du-an  (also matches the
-// absolute form used by canonical/og:url: https://tingtingsoft.vn/guides/payroll/tao-du-an.html)
+// /guides/paysub/tao-du-an.html -> /guides/paysub/tao-du-an  (also matches the
+// absolute form used by canonical/og:url: https://tingtingsoft.vn/guides/paysub/tao-du-an.html)
 const ORIGIN = 'https://tingtingsoft.vn';
 const hrefRe = new RegExp(
   `((?:href|src|content)=")((?:${ORIGIN.replace(/\./g, '\\.')})?)${BASE}/([^"?#]+?)\\.html(")`,
   'g',
 );
-// <loc>https://tingtingsoft.vn/guides/payroll/tao-du-an.html</loc>
+// <loc>https://tingtingsoft.vn/guides/paysub/tao-du-an.html</loc>
 const locRe = new RegExp(`(<loc>${BASE.replace(/\//g, '\\/')}/[^<]+?)\\.html(</loc>)`, 'g');
 
 let files = 0;
 let links = 0;
 let images = 0;
 
-// Screenshots are raw public/ assets (src="/guides/payroll/assets/*.png"), so
+// Screenshots are raw public/ assets (src="/guides/paysub/assets/*.png"), so
 // Astro never adds dimensions or lazy-loading itself. Inject them here so
 // every screenshot reserves layout space and loads off-thread.
-//   <img src="/guides/payroll/assets/foo.png" ...>  (markdown-rendered images)
-const imgRe = /<img\b[^>]*\bsrc="(\/guides\/payroll\/assets\/[^"?#]+\.png)"[^>]*>/g;
+//   <img src="/guides/paysub/assets/foo.png" ...>  (markdown-rendered images)
+const imgRe = /<img\b[^>]*\bsrc="(\/guides\/paysub\/assets\/[^"?#]+\.png)"[^>]*>/g;
 // Astro strips the base from output paths: public/assets lands at dist/assets.
 const assetsDir = join(dist, 'assets');
 const assetsPrefix = `${BASE}/assets/`;
@@ -87,7 +87,7 @@ function walk(dir) {
     let count = 0;
     text = text.replace(hrefRe, (m, pre, origin, path, post) => {
       count++;
-      // Home page: .../index.html -> /guides/payroll/
+      // Home page: .../index.html -> /guides/paysub/
       const tail = path === 'index' ? '' : path;
       return `${pre}${origin ?? ''}${BASE}/${tail}${post}`;
     });

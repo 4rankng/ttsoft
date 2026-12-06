@@ -20,7 +20,7 @@ RUN cd manual-starlight && pnpm install --frozen-lockfile
 COPY manual-starlight/ ./manual-starlight/
 RUN cd manual-starlight && pnpm build
 
-# Payroll manual (/guides/payroll) — same pattern: Astro Starlight project in
+# Payroll manual (/guides/paysub) — same pattern: Astro Starlight project in
 # manual-payroll/, mirrored from the Payroll KB in the private Folio wiki.
 FROM node:22-alpine AS payroll-build
 WORKDIR /app
@@ -38,8 +38,8 @@ COPY --from=build /app/dist /usr/share/nginx/html
 # /ttransport, where the Vite dist still carries the legacy manual pages;
 # deploy/nginx.conf 301s every legacy /ttransport URL to the new base.
 COPY --from=manual-build /app/manual-starlight/dist/ /usr/share/nginx/html/guides/ttransport/
-# Payroll manual output lands at /guides/payroll. Starlight emits a flat dist/
+# Payroll manual output lands at /guides/paysub. Starlight emits a flat dist/
 # (no base prefix), so copy it into the payroll directory itself.
-COPY --from=payroll-build /app/manual-payroll/dist/ /usr/share/nginx/html/guides/payroll/
+COPY --from=payroll-build /app/manual-payroll/dist/ /usr/share/nginx/html/guides/paysub/
 # Drop the legacy single-page manual so no duplicate content is served.
 RUN rm -f /usr/share/nginx/html/ttransport.html

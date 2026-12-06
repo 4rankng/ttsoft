@@ -31,6 +31,8 @@ deploy:
 	@sleep 2
 	@curl -fsS -o /dev/null -w 'tingtingsoft.vn/guides/ttransport -> %{http_code}\n' https://tingtingsoft.vn/guides/ttransport
 	@curl -fsS -o /dev/null -w 'tingtingsoft.vn/ttransport (301)  -> %{http_code}\n' https://tingtingsoft.vn/ttransport
+	@curl -fsS -o /dev/null -w 'tingtingsoft.vn/guides/paysub       -> %{http_code}\n' https://tingtingsoft.vn/guides/paysub
+	@curl -fsS -o /dev/null -w 'tingtingsoft.vn/guides/payroll (301) -> %{http_code}\n' https://tingtingsoft.vn/guides/payroll
 	@curl -fsS -o /dev/null -w 'tingtingsoft.vn/                   -> %{http_code}\n' https://tingtingsoft.vn/
 
 # Roll prod back to a previously published image, e.g.

@@ -222,3 +222,22 @@ No DNS changes are needed for deploys; push to `main` and Netlify rebuilds.
   `lightbox.js` all 200; every sampled legacy `/ttransport…` URL 301s to its
   `https://tingtingsoft.vn/guides/ttransport…` counterpart in one hop;
   sitemap-0 serves the new locs; `/` homepage 200.
+
+## 2026-12-06 — Payroll manual rebased to /guides/paysub + Kế toán section (pending deploy)
+- `manual-payroll/` Starlight `base` → `/guides/paysub`; content links, `postbuild-links.mjs`
+  (BASE + hardcoded `imgRe` — its escaped-slash form needed a separate fix) and every
+  `/guides/payroll/...` link in the docs follow. Legacy `index.mdx` (Quản lý trang 1) moved to
+  `dang-nhap-tong-quan-quy-trinh.md` with corrected facts: portal `pay.tingtingsoft.vn`,
+  self-service password reset, duyệt công thuộc Giám đốc, Tổng quan widgets.
+- New content mirrored from the Folio KB (book.tingting.vip/s/paysub): landing with role
+  cards, `quan-ly.md` and `ke-toan.md` mục lục, ke-toan section (5 pages), 6 Kiến thức chung
+  pages (vai trò & phân quyền, tổng quan nền tảng, đối soát chuyển khoản, sổ cái, sao kê
+  lương tháng, lịch sử trả lương).
+- `deploy/nginx.conf`: `location ^~ /guides/payroll` 301s every legacy URL to the new base
+  (`absolute_redirect off`, same pattern as /ttransport). `index.html` footer link and the
+  `Dockerfile` COPY dest follow; `make deploy` now checks `/guides/paysub` (200) and
+  `/guides/payroll` (301).
+- Build verified locally: 20 pages, 457 `.html` URLs normalized, 13 screenshot imgs
+  dimensioned; dist has 0 `/guides/payroll` refs; sitemap/canonical emit `/guides/paysub`.
+- Deploy pending: `make deploy` (pushes main, watches docker.yml, restarts ttsoft-web-1),
+  then confirm the two new curl checks.
